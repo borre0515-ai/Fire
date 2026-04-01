@@ -1,0 +1,78 @@
+@font-face {
+	font-family: "SigmarOne";
+	src: url(./SigmarOne-Regular.ttf);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+canvas {
+    cursor: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+body {
+	background-color: black;
+	margin: 0;
+	overflow: hidden;
+	height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.container {
+	text-align: center;
+	-webkit-box-reflect: below -10px linear-gradient(transparent, #0000006e);
+    position: relative;
+    z-index: 1;
+    transform: translateY(-80px);
+}
+
+.heart, .text {
+	font-family: 'SigmarOne', cursive;
+	filter: url(#fire);
+	text-align: center;
+    color: #fff8e1;
+	text-shadow:
+		0 0 8px rgba(255, 255, 255, 0.9),
+		0 0 20px #ffeb3b,
+		0 0 40px #ff9800,
+		0 0 60px #f44336,
+		0 0 90px #d32f2f;
+}
+
+.heart {
+	font-size: 250px;
+}
+
+.text {
+	font-size: 130px;
+	margin-top: 10px;
+    letter-spacing: 2px;
+}
+svg {
+    position: absolute;
+    width: 0;
+    height: 0;
+}
+
+#fire feTurbulence {
+    animation: fireWobble 20s linear infinite;
+}
+
+@keyframes fireWobble {
+    0% { baseFrequency: 0.08 0.05; }
+    25% { baseFrequency: 0.07 0.09; }
+    50% { baseFrequency: 0.09 0.06; }
+    75% { baseFrequency: 0.06 0.08; }
+    100% { baseFrequency: 0.08 0.05; }
+}
+
+#fire feDisplacementMap {
+    scale: 15;
+}

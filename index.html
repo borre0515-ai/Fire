@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Girl ❤</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="heart">❤</div>
+        <div class="text">Te Amo</div>
+    </div>
+
+    <svg xmlns="http://www.w3.org/2000/svg">
+        <filter id="fire" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence baseFrequency="0.1 0.1" numOctaves="2" seed="3" result="turbulence">
+                <animate attributeName="baseFrequency" dur="30s" values="0.1 0.1;0.12 0.2;0.1 0.1"
+                    repeatCount="indefinite"></animate>
+            </feTurbulence>
+            <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="30"></feDisplacementMap>
+        </filter>
+    </svg>
+    <canvas></canvas>
+    <script src="script.js"></script>
+</body>
+
+</html>
